@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createDemoWorld } from "../data/demoWorld";
-import { tickWorld } from "./runtime";
+import { formatEvent, tickWorld } from "./runtime";
 
 describe("runtime", () => {
   it("keeps core world state intact across many ticks", () => {
@@ -31,5 +31,15 @@ describe("runtime", () => {
     expect(eventTypes.has("conversation")).toBe(true);
     expect(eventTypes.has("task")).toBe(true);
   });
-});
 
+  it("formats event text in Simplified Chinese", () => {
+    let world = createDemoWorld();
+    for (let index = 0; index < 6; index += 1) {
+      world = tickWorld(world);
+    }
+    const moveEvent = world.events.find((event) => event.type === "move");
+
+    expect(moveEvent).toBeDefined();
+    expect(formatEvent(moveEvent!, world, "zh-CN")).toContain("移动到");
+  });
+});

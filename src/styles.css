@@ -106,6 +106,7 @@ button:disabled {
 .clock-strip,
 .toolbar,
 .icon-button,
+.language-control,
 .speed-control,
 .tabs,
 .panel-heading,
@@ -163,6 +164,23 @@ button:disabled {
   width: 100%;
   justify-content: center;
   margin-top: 12px;
+}
+
+.language-control {
+  gap: 7px;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #2d3742;
+}
+
+.language-control select {
+  min-height: 30px;
+  width: 112px;
+  padding: 0 6px;
+  border: 0;
 }
 
 .danger-button {
@@ -564,6 +582,10 @@ button:focus-visible {
     display: none;
   }
 
+  .language-control select {
+    width: 90px;
+  }
+
   .form-grid,
   .relationship-row {
     grid-template-columns: 1fr;
@@ -573,4 +595,3 @@ button:focus-visible {
     grid-column: auto;
   }
 }
-

@@ -270,15 +270,25 @@ export function tickWorld(world: World): World {
   };
 }
 
-export function formatEvent(event: SimulationEvent, world: World): string {
+export function formatEvent(event: SimulationEvent, world: World, locale: "en" | "zh-CN" = "en"): string {
   if (event.type === "move") {
+    if (locale === "zh-CN") {
+      return `${event.payload.agent} 从 ${event.payload.from} 移动到 ${event.payload.to}。`;
+    }
     return `${event.payload.agent} moved from ${event.payload.from} to ${event.payload.to}.`;
   }
   if (event.type === "conversation") {
     const names = event.participants.map((agentId) => getAgentName(world, agentId)).join(" and ");
+    if (locale === "zh-CN") {
+      const zhNames = event.participants.map((agentId) => getAgentName(world, agentId)).join(" 和 ");
+      return `${zhNames}：${event.payload.text}`;
+    }
     return `${names}: ${event.payload.text}`;
   }
   if (event.type === "task") {
+    if (locale === "zh-CN") {
+      return `${event.payload.agent} 在 ${event.payload.location} 推进了 ${event.payload.task}。`;
+    }
     return `${event.payload.agent} worked on ${event.payload.task} at ${event.payload.location}.`;
   }
   if (typeof event.payload.text === "string") {

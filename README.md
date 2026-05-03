@@ -1,5 +1,7 @@
 # Agent Sandbox AI
 
+[简体中文](./README.zh-CN.md)
+
 Agent Sandbox AI is an open source AI town simulator for creators and players. It lets people create a small AI society with editable agents, memories, relationships, locations, tasks, event logs, and shareable scenario saves.
 
 The first release is intentionally local-first. It focuses on a playable town editor and a transparent simulation loop instead of a large research framework.
