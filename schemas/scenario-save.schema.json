@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-sandbox-ai.local/schemas/scenario-save.schema.json",
+  "title": "Agent Sandbox AI Scenario Save",
+  "type": "object",
+  "required": ["schemaVersion", "world", "llmConfig", "exportedAt"],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string"
+    },
+    "llmConfig": {
+      "type": "object",
+      "required": ["baseUrl", "apiKey", "model", "providerLabel"],
+      "properties": {
+        "baseUrl": {
+          "type": "string"
+        },
+        "apiKey": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "providerLabel": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "world": {
+      "$ref": "#/$defs/world"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "position": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "mapTile": {
+      "type": "object",
+      "required": ["x", "y", "kind"],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "kind": {
+          "enum": ["grass", "road", "water", "plaza", "building"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "worldMap": {
+      "type": "object",
+      "required": ["width", "height", "tiles"],
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        },
+        "tiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapTile"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "location": {
+      "type": "object",
+      "required": ["id", "name", "type", "position", "description"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "memory": {
+      "type": "object",
+      "required": ["id", "agentId", "content", "importance", "createdAt", "lastAccessedAt"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "importance": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "lastAccessedAt": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["sourceAgentId", "targetAgentId", "label", "affinity", "notes"],
+      "properties": {
+        "sourceAgentId": {
+          "type": "string"
+        },
+        "targetAgentId": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "affinity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "avatarColor",
+        "personality",
+        "goals",
+        "memories",
+        "relationships",
+        "locationId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "avatarColor": {
+          "type": "string"
+        },
+        "personality": {
+          "type": "string"
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "memories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/memory"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        },
+        "locationId": {
+          "type": "string"
+        },
+        "currentTaskId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "required": ["id", "agentId", "title", "status", "locationId", "reason"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "agentId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": ["pending", "in_progress", "done"]
+        },
+        "locationId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": ["id", "type", "timestamp", "participants", "payload"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": ["move", "conversation", "task", "memory", "system"]
+        },
+        "timestamp": {
+          "type": "number"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "number", "boolean", "null"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "worldClock": {
+      "type": "object",
+      "required": ["tick", "day", "hour", "minute"],
+      "properties": {
+        "tick": {
+          "type": "number"
+        },
+        "day": {
+          "type": "number"
+        },
+        "hour": {
+          "type": "number"
+        },
+        "minute": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "world": {
+      "type": "object",
+      "required": ["id", "name", "description", "map", "locations", "agents", "tasks", "events", "clock"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "map": {
+          "$ref": "#/$defs/worldMap"
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          }
+        },
+        "agents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/agent"
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "clock": {
+          "$ref": "#/$defs/worldClock"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

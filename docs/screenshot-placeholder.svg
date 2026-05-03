@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Agent Sandbox AI preview placeholder</title>
+  <desc id="desc">A schematic preview of the AI town simulator layout.</desc>
+  <rect width="1200" height="680" fill="#e9edf0"/>
+  <rect x="24" y="24" width="1152" height="72" rx="8" fill="#f8fafb" stroke="#cbd5de"/>
+  <rect x="48" y="42" width="42" height="42" rx="8" fill="#173f3b"/>
+  <text x="60" y="69" fill="#ffffff" font-family="Arial, sans-serif" font-size="16" font-weight="700">AS</text>
+  <text x="108" y="58" fill="#18212a" font-family="Arial, sans-serif" font-size="20" font-weight="700">Agent Sandbox AI</text>
+  <text x="108" y="80" fill="#65717d" font-family="Arial, sans-serif" font-size="14">AI town simulator</text>
+  <rect x="24" y="116" width="740" height="380" rx="8" fill="#ffffff" stroke="#cbd5de"/>
+  <g transform="translate(46 138)">
+    <g fill="#dcefdc" stroke="#d5dde4">
+      <rect x="0" y="0" width="52" height="52" rx="6"/>
+      <rect x="58" y="0" width="52" height="52" rx="6"/>
+      <rect x="116" y="0" width="52" height="52" rx="6"/>
+      <rect x="174" y="0" width="52" height="52" rx="6"/>
+      <rect x="232" y="0" width="52" height="52" rx="6"/>
+      <rect x="290" y="0" width="52" height="52" rx="6"/>
+      <rect x="348" y="0" width="52" height="52" rx="6"/>
+      <rect x="406" y="0" width="52" height="52" rx="6"/>
+      <rect x="464" y="0" width="52" height="52" rx="6"/>
+      <rect x="522" y="0" width="52" height="52" rx="6"/>
+      <rect x="580" y="0" width="52" height="52" rx="6"/>
+      <rect x="638" y="0" width="52" height="52" rx="6"/>
+    </g>
+    <g fill="#d7dce0" stroke="#d5dde4">
+      <rect x="0" y="58" width="52" height="52" rx="6"/>
+      <rect x="58" y="58" width="52" height="52" rx="6"/>
+      <rect x="116" y="58" width="52" height="52" rx="6"/>
+      <rect x="174" y="58" width="52" height="52" rx="6"/>
+      <rect x="232" y="58" width="52" height="52" rx="6"/>
+      <rect x="290" y="58" width="52" height="52" rx="6"/>
+      <rect x="348" y="58" width="52" height="52" rx="6"/>
+      <rect x="406" y="58" width="52" height="52" rx="6"/>
+      <rect x="464" y="58" width="52" height="52" rx="6"/>
+      <rect x="522" y="58" width="52" height="52" rx="6"/>
+      <rect x="580" y="58" width="52" height="52" rx="6"/>
+      <rect x="638" y="58" width="52" height="52" rx="6"/>
+    </g>
+    <g fill="#e7d7b4" stroke="#d5dde4">
+      <rect x="232" y="116" width="52" height="52" rx="6"/>
+      <rect x="290" y="116" width="52" height="52" rx="6"/>
+      <rect x="348" y="116" width="52" height="52" rx="6"/>
+      <rect x="232" y="174" width="52" height="52" rx="6"/>
+      <rect x="290" y="174" width="52" height="52" rx="6"/>
+      <rect x="348" y="174" width="52" height="52" rx="6"/>
+    </g>
+    <circle cx="308" cy="195" r="16" fill="#1f9d8a" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="278" cy="195" r="16" fill="#d94670" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="150" cy="83" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="3"/>
+    <circle cx="520" cy="83" r="16" fill="#dd6b20" stroke="#ffffff" stroke-width="3"/>
+    <text x="252" y="148" fill="#24303a" font-family="Arial, sans-serif" font-size="12" font-weight="700">Town Hall</text>
+    <text x="428" y="90" fill="#24303a" font-family="Arial, sans-serif" font-size="12" font-weight="700">School</text>
+    <text x="108" y="90" fill="#24303a" font-family="Arial, sans-serif" font-size="12" font-weight="700">Station</text>
+  </g>
+  <rect x="788" y="116" width="388" height="380" rx="8" fill="#ffffff" stroke="#cbd5de"/>
+  <text x="812" y="154" fill="#18212a" font-family="Arial, sans-serif" font-size="18" font-weight="700">Agent editor</text>
+  <rect x="812" y="178" width="340" height="44" rx="8" fill="#eef8f7" stroke="#147d74"/>
+  <rect x="812" y="238" width="340" height="78" rx="8" fill="#f8fafb" stroke="#cbd5de"/>
+  <rect x="812" y="332" width="340" height="78" rx="8" fill="#f8fafb" stroke="#cbd5de"/>
+  <rect x="812" y="426" width="160" height="40" rx="8" fill="#147d74"/>
+  <rect x="992" y="426" width="160" height="40" rx="8" fill="#ffffff" stroke="#cbd5de"/>
+  <rect x="24" y="520" width="1152" height="136" rx="8" fill="#ffffff" stroke="#cbd5de"/>
+  <text x="48" y="555" fill="#18212a" font-family="Arial, sans-serif" font-size="18" font-weight="700">Event Log</text>
+  <line x1="48" y1="578" x2="1136" y2="578" stroke="#e1e7ed"/>
+  <text x="48" y="608" fill="#147d74" font-family="Arial, sans-serif" font-size="15">T12 Mira moved from Town Hall to Market.</text>
+  <text x="48" y="635" fill="#275fba" font-family="Arial, sans-serif" font-size="15">T13 Jonas and Ivy discussed workshop plans.</text>
+</svg>
+
